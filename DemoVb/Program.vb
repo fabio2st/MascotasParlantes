@@ -27,6 +27,27 @@ Module Program
         Console.WriteLine(loro.Hablar())
         Console.WriteLine(loro.Hablar())
         Console.WriteLine(loro.Hablar())
-        Console.WriteLine(loro.Hablar())
-    End Sub
+		Console.WriteLine(loro.Hablar())
+
+		Dim cotorra1 As New Cotorra()
+		cotorra1.Nombre = "Lola"
+		cotorra1.FechaNacimiento = New DateTime(2020, 5, 15)
+		Console.WriteLine(vbCrLf & "Hello, " & cotorra1.Nombre)
+		Console.WriteLine("Nacio en: " & cotorra1.FechaNacimiento)
+		Console.WriteLine("Edad: " & cotorra1.Edad)
+		Console.WriteLine("Edad Humana: " & cotorra1.EdadHumana)
+		' test métodos
+		cotorra1.Escuchar("Hola")
+		cotorra1.Escuchar("¿Cómo estás?")
+		cotorra1.Escuchar("Adiós")
+		Console.WriteLine(cotorra1.ToString() & " hablando:")
+		Console.WriteLine(cotorra1.Hablar())
+		Console.WriteLine(cotorra1.Hablar())
+		Console.WriteLine(cotorra1.Hablar())
+		Console.WriteLine(cotorra1.Hablar())
+		cotorra1.Escuchar("Estoy feliz")
+		Console.WriteLine(cotorra1.Hablar())
+		Console.WriteLine(cotorra1.Hablar())
+		Console.WriteLine(cotorra1.Hablar())
+	End Sub
 End Module

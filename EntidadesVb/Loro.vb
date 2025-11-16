@@ -43,7 +43,7 @@ Public Class Loro
 		Return años
 	End Function
 
-	Public Sub Escuchar(frase As String)
+	Public Overridable Sub Escuchar(frase As String)
 		_memoria.Add(frase)
 	End Sub
 
