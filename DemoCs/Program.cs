@@ -51,6 +51,31 @@ namespace DemoCs
 			Console.WriteLine(cotorra1.Hablar());
 			Console.WriteLine(cotorra1.Hablar());
 			Console.WriteLine(cotorra1.Hablar());
+
+			Jaula jaula = new Jaula();
+			jaula.Nombre = "Pajarera";
+			Console.WriteLine(jaula.ToString());
+
+			jaula.Loro = loro;
+			jaula.AddCotorra(cotorra1);
+			jaula.AddCotorra(new Cotorra() { Nombre = "Mimi", FechaNacimiento = new DateTime(2021, 3, 22) });
+			jaula.AddCotorra(new Cotorra() { Nombre = "Kiki", FechaNacimiento = new DateTime(2019, 11, 30) });
+			Cotorra cotorra4 = new Cotorra() { Nombre = "Nina", FechaNacimiento = new DateTime(2022, 1, 10) };
+			jaula.AddCotorra(cotorra4); // no se agrega porque ya hay 3 cotorras
+			Console.WriteLine("Loro en la jaula: " + jaula.Loro.ToString());
+			MostrarCotorras(jaula);
+			jaula.RemoveCotorra(cotorra1);
+			jaula.AddCotorra(cotorra4);
+			MostrarCotorras(jaula);
+		}
+
+		private static void MostrarCotorras(Jaula jaula)
+		{
+			Console.WriteLine("Cotorra en la jaula: ");
+			foreach (Cotorra cotorra in jaula.GetCotorras())
+			{
+				Console.WriteLine("- " + cotorra.ToString());
+			}
 		}
 	}
 }
