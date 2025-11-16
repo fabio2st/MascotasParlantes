@@ -1,10 +1,12 @@
 Public Class Loro
 	Private _nombre As String
 	Private _fechaNacimiento As DateTime
+	Private _memoria As List(Of String)
 
-	Sub Loro()
+	Public Sub New()
 		_nombre = String.Empty
 		_fechaNacimiento = DateTime.Today
+		_memoria = New List(Of String)()
 	End Sub
 
 	Public Property Nombre As String
@@ -32,7 +34,33 @@ Public Class Loro
 	End Property
 
 	Private Function CalcularEdad(fechaNacimiento As DateTime) As Short
-		Return DateTime.Today.Subtract(fechaNacimiento).TotalDays / 365
+		Dim fechaActual As DateTime = DateTime.Today
+		Dim años As Integer = fechaActual.Year - fechaNacimiento.Year
+		If (fechaActual.Month < fechaNacimiento.Month) Or
+		   (fechaActual.Month = fechaNacimiento.Month And fechaActual.Day < fechaNacimiento.Day) Then
+			años -= 1
+		End If
+		Return años
 	End Function
 
+	Public Sub Escuchar(frase As String)
+		_memoria.Add(frase)
+	End Sub
+
+	Private indiceHablar As Integer = 0
+	Public Function Hablar() As String
+		If _memoria.Count = 0 Then
+			Return String.Empty
+		End If
+		If indiceHablar >= _memoria.Count Then
+			indiceHablar = 0
+		End If
+		Dim resultado As String = String.Join(" ", _memoria.GetRange(0, indiceHablar + 1))
+		indiceHablar += 1
+		Return resultado
+	End Function
+
+	Public Overrides Function ToString() As String
+		Return $"Loro {Nombre}"
+	End Function
 End Class

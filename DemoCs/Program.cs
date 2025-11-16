@@ -13,6 +13,23 @@ namespace DemoCs
 			Console.WriteLine("Hello, " + loro.Nombre);
 			Console.WriteLine("Nacio en: " + loro.FechaNacimiento);
             Console.WriteLine("Edad: " + loro.Edad);
-        }
+
+			// test métodos
+			loro.Escuchar("Papita");
+			loro.Escuchar("pa el loro");
+			loro.Escuchar("Juan");
+
+			Console.WriteLine(loro.ToString() + " hablando:");
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+
+			loro.Escuchar("tengo hambre");
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+			Console.WriteLine(loro.Hablar());
+		}
 	}
 }

@@ -2,33 +2,82 @@ namespace EntidadesCs
 {
 	public class Loro
 	{
-		private string nombre;
-		private DateTime fechaNacimiento;
-
+		private string _nombre;
+		private DateTime _fechaNacimiento;
+		private List<string> _memoria;
 		public Loro()
 		{
-			nombre = string.Empty;
-			fechaNacimiento = DateTime.Today;
+			_nombre = "";
+			_fechaNacimiento = DateTime.MinValue;
+			_memoria = new List<string>();
 		}
-
+		public Loro(string nombre, DateTime fechaNacimiento)
+		{
+			Nombre = nombre;
+			FechaNacimiento = fechaNacimiento;
+			_memoria = new List<string>();
+		}
 		public string Nombre
 		{
-			set { nombre = value; }
-			get { return nombre; }
+			get
+			{
+				return _nombre;
+			}
+			set
+			{
+				_nombre = value;
+			}
 		}
 		public DateTime FechaNacimiento
 		{
-			set { fechaNacimiento = value; }
-			get { return fechaNacimiento; }
+			get
+			{
+				return _fechaNacimiento;
+			}
+			set
+			{
+				_fechaNacimiento = value;
+			}
 		}
-		public short Edad
+		public byte Edad => CalcularEdad(FechaNacimiento);
+		private byte CalcularEdad(DateTime fechaNacimiento)
 		{
-			get { return CalcularEdad(fechaNacimiento); }
+			DateTime fechaActual = DateTime.Today;
+			byte años = (byte)(fechaActual.Year - FechaNacimiento.Year);
+			if (fechaActual.Month < FechaNacimiento.Month ||
+			   (fechaActual.Month == FechaNacimiento.Month && fechaActual.Day < FechaNacimiento.Day))
+			{
+				años--;
+			}
+			return años;
+		}
+		public virtual void Escuchar(string frase)
+		{
+			if (_memoria is null)
+			{
+				_memoria = new List<string>();
+			}
+			_memoria.Add(frase);
 		}
 
-		private short CalcularEdad(DateTime fechaNacimiento)
+		private int indiceHablar = 0;
+		public string Hablar()
 		{
-			return (short)(DateTime.Today.Subtract(fechaNacimiento).TotalDays / 365); // TODO calculo de edad
+			if (_memoria.Count == 0)
+			{
+				return string.Empty;
+			}
+			if (indiceHablar >= _memoria.Count)
+			{
+				indiceHablar = 0;
+			}
+			string resultado = string.Join(" ", _memoria.GetRange(0, indiceHablar + 1));
+			indiceHablar++;
+			return resultado;
+		}
+		public override string ToString()
+		{
+			return "Loro " + Nombre;
 		}
 	}
 }
